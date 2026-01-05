@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3';
 import type { UserType } from '#db/repositories/user/types';
+import { roles } from '#shared/utils/permissions';
 
 export type WGSession = Partial<{
   userId: ID;
@@ -36,6 +37,14 @@ export async function getWGSession(event: H3Event) {
  * @throws
  */
 export async function getCurrentUser(event: H3Event) {
+  if (WG_ENV.DISABLE_AUTHENTICATION) {
+    const users = await Database.users.getAll();
+    const admin = users.find((u) => u.role === roles.ADMIN);
+    if (admin) {
+      return admin;
+    }
+  }
+
   const session = await getWGSession(event);
 
   const authorization = getHeader(event, 'Authorization');

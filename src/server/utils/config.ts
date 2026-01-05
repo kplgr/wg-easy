@@ -38,6 +38,8 @@ export const WG_ENV = {
   /** If IPv6 should be disabled */
   DISABLE_IPV6: process.env.DISABLE_IPV6 === 'true',
   WG_EXECUTABLE: await detectAwg(),
+  /** If authentication should be disabled */
+  DISABLE_AUTHENTICATION: process.env.WG_DISABLE_AUTHENTICATION === 'true',
 };
 
 export const WG_INITIAL_ENV = {
