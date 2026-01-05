@@ -140,7 +140,8 @@
     "sectionAdvanced": "Advanced",
     "noItems": "No items",
     "nullNoItems": "No items. Using global config",
-    "add": "Add"
+    "add": "Add",
+    "useDefault": "Use Default"
   },
   "admin": {
     "general": {
