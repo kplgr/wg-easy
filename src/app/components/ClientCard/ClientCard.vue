@@ -37,6 +37,7 @@
         <ClientCardSwitch :client="client" />
         <ClientCardEdit :client="client" />
         <ClientCardQRCode :client="client" />
+        <ClientCardViewConfig :client="client" />
         <ClientCardConfig :client="client" />
         <ClientCardOneTimeLinkBtn :client="client" />
       </div>
